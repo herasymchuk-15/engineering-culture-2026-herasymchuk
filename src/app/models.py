@@ -26,4 +26,4 @@ class ItemUpdate(BaseModel):
 
 class Item(ItemCreate):
     id: int
-    created_at: datetime    
+    created_at: datetime
