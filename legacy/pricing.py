@@ -47,6 +47,7 @@ def _calculate_subtotal(items: Iterable[dict[str, Any]]) -> float:
 
 def _apply_customer_discount(total: float, customer_type: str) -> float:
     rates = CUSTOMER_DISCOUNTS.get(customer_type)
+    # Невідомий тип клієнта не отримує знижки — збережена поведінка оригіналу.
     if rates is None:
         return total
     high_rate, mid_rate = rates
@@ -70,6 +71,7 @@ def _calculate_delivery(total: float, region: str) -> float:
         return LOCAL_DELIVERY_COST
     if region == "national":
         return 0 if total > FREE_DELIVERY_THRESHOLD else NATIONAL_DELIVERY_COST
+    # Усі регіони, крім local і national, рахуються як міжнародні (поведінка оригіналу).
     if total > FREE_DELIVERY_THRESHOLD:
         return INTERNATIONAL_DISCOUNTED_DELIVERY_COST
     return INTERNATIONAL_BASE_DELIVERY_COST
