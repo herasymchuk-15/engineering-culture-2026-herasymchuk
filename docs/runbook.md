@@ -45,3 +45,9 @@ docker stop tracker && docker run -d --rm --name tracker -p 8000:8000 ghcr.io/he
 ```
 
 Повний розбір інциденту, таймінг і перевірка `v0.1.1` — у [docs/rollback.md](rollback.md).
+
+## Метрики і перевірка стану
+
+- Стан і лічильники запитів: `curl -s http://127.0.0.1:8000/metrics`
+- Швидка перевірка доступності (код виходу `0` = живий): `python3 tools/healthcheck.py http://127.0.0.1:8000`
+- Структуровані JSON-логи пишуться в stdout (локально — у файл, наприклад `service2.log`, або через `docker logs -f tracker`). Помилки шукаються за `grep '"level": "error"' service2.log` або `grep '"status": 404' service2.log`.
